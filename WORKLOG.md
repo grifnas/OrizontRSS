@@ -1,5 +1,10 @@
 # Jurnalul intervențiilor Orizont RSS
 
+## 2026-11-20 — Actualizarea la 1.6.9 confirmată de utilizator
+
+- Confirmat de utilizator: actualizarea din fereastra „Actualizare disponibilă” a instalat 1.6.9, iar installerul funcționează conform așteptărilor.
+- Rămân de verificat: dezinstalarea și refuzul folderelor nesigure, cu JAWS. Acceptările A02, A07, A09 și A11 rămân deschise.
+
 ## 2026-11-20 — Lista limbii țintă DeepL din Setări (necomis, de testat cu JAWS)
 
 - Lista avea aceeași construcție ca lista veche din transcript: `ComboBoxItem` construite în cod. Acum conține texte simple, iar codurile stau în paralel, după index (`_deepLTargetCodes`).

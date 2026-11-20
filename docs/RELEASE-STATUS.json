@@ -19,7 +19,7 @@
     "candidateSourceHash":  null,
     "candidateInstallerHash":  null,
     "latestPublishedNuGetAuditStatus":  "no-vulnerable-packages-2026-11-20",
-    "latestPublishedManualAcceptanceStatus":  "1.6.9 is published. JAWS checks of the installer (install, uninstall, refusal of unsafe folders) are pending; A02,A09,A07,A11 open",
+    "latestPublishedManualAcceptanceStatus":  "1.6.9 is published. The user confirmed that the update from the installed version through the update window installs 1.6.9 and that the installer works as expected. Uninstall and the refusal of unsafe folders are pending; A02,A09,A07,A11 open",
     "latestPublishedInstaller":  "OrizontSetup-1.6.9.exe",
     "latestPublishedInstallerBytes":  252992997,
     "latestPublishedInstallerSha256":  "DE82C2DF427A3840D4892D002E03457ECBFEFDC7370CE33B8FE39C24986309CB",
