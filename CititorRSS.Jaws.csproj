@@ -53,6 +53,8 @@
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" />
     <PackageReference Include="SmartReader" Version="0.11.1" />
     <PackageReference Include="NAudio" Version="2.2.1" />
+    <!-- System.Text.Json 10.0.10 llega tranzitiv prin SmartReader și are avertismentul GHSA-jhxf-6qff-p2jg (corectat în 10.0.16). -->
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
     <PackageReference Include="SoundTouch.Net" Version="2.3.2" />
     <!-- SmartReader 0.11.1 este compilat pentru AngleSharp 1.5.2; 0.9.6 (AngleSharp 1.1.2) nu mai pornea cu AngleSharp 1.7.1 (MissingMethodException). -->
     <PackageReference Include="AngleSharp" Version="1.7.1" />
