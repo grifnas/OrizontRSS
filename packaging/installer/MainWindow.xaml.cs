@@ -13,8 +13,8 @@ namespace OrizontSetup;
 public partial class MainWindow : Window
 {
     private static readonly string Version = Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "1.6.0";
-    private const string DownloadUrl = "https://github.com/grifnas/OrizontRSS/releases/download/v1.6.9.1/Orizont-RSS-1.6.9.1-win-x64.zip";
-    private const string ExpectedSha256 = "ADA17A27BB868F8E755974606A29C4DB41E472BD3B7C366545CB7C465D64052E";
+    private const string DownloadUrl = "https://github.com/grifnas/OrizontRSS/releases/download/v1.6.9.2/Orizont-RSS-1.6.9.2-win-x64.zip";
+    private const string ExpectedSha256 = "0364622B366CED34DE6DD4D272224AF3142DF4A5A61EAA2C131BF13E004602C4";
     private const string EmbeddedPackageResource = "OrizontSetup.EmbeddedPackage.zip";
     private const string EmbeddedPackageHashResource = "OrizontSetup.EmbeddedPackage.sha256";
     private readonly bool _uninstallMode;
