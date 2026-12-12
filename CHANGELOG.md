@@ -2,6 +2,14 @@
 
 Acest fișier descrie numai ultima versiune publicată și lucrările ulterioare încă nepublicate. Istoricul mai vechi poate fi recuperat din istoricul Git și din release-urile publice anterioare; nu este copiat în această pagină activă.
 
+## Versiunea publicată v1.6.9.1 — 12 decembrie 2026
+
+Release-ul public v1.6.9.1 este disponibil pe [GitHub Releases](https://github.com/grifnas/OrizontRSS/releases/tag/v1.6.9.1). Notele complete sunt în release-ul de pe GitHub.
+
+- Panoul Articole are butonul „Mai multe articole”, care aduce următoarea pagină a feedurilor paginate (de exemplu WordPress), cu articolele noi adăugate la lista locală.
+- Ctrl+Shift+M face același lucru în fereastra principală și apasă „Mai multe rezultate” în căutarea YouTube și în lista videoclipurilor unui canal.
+- Meniul Feeduri are „Încarcă mai multe articole din feedul selectat”.
+
 ## Versiunea publicată v1.6.9 — 20 noiembrie 2026
 
 Release-ul public v1.6.9 este disponibil pe [GitHub Releases](https://github.com/grifnas/OrizontRSS/releases/tag/v1.6.9). Notele complete sunt în release-ul de pe GitHub.

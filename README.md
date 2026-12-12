@@ -6,13 +6,13 @@ Aplicația a fost inițiată și este coordonată de **Grigore Frișan**. Dezvol
 
 ## Versiunea publicată
 
-Cea mai recentă versiune publicată este **v1.6.9**, lansată la 20 noiembrie 2026.
+Cea mai recentă versiune publicată este **v1.6.9.1**, lansată la 12 decembrie 2026.
 
 - [Pagina de prezentare și descărcare](https://grifnas.github.io/OrizontRSS/)
-- [Release-ul v1.6.9 și toate fișierele sale](https://github.com/grifnas/OrizontRSS/releases/tag/v1.6.9)
-- [Instalatorul autonom v1.6.9](https://github.com/grifnas/OrizontRSS/releases/download/v1.6.9/OrizontSetup-1.6.9.exe)
-- [Varianta portabilă v1.6.9](https://github.com/grifnas/OrizontRSS/releases/download/v1.6.9/Orizont-RSS-1.6.9-win-x64.zip)
-- [Codul exact al release-ului v1.6.9](https://github.com/grifnas/OrizontRSS/tree/v1.6.9)
+- [Release-ul v1.6.9.1 și toate fișierele sale](https://github.com/grifnas/OrizontRSS/releases/tag/v1.6.9.1)
+- [Instalatorul autonom v1.6.9.1](https://github.com/grifnas/OrizontRSS/releases/download/v1.6.9.1/OrizontSetup-1.6.9.1.exe)
+- [Varianta portabilă v1.6.9.1](https://github.com/grifnas/OrizontRSS/releases/download/v1.6.9.1/Orizont-RSS-1.6.9.1-win-x64.zip)
+- [Codul exact al release-ului v1.6.9.1](https://github.com/grifnas/OrizontRSS/tree/v1.6.9.1)
 
 Arhiva sursă și fișierele cu sumele SHA-256 sunt atașate release-ului. Pentru instalare și descărcare folosește numai fișierele din release-ul oficial.
 
@@ -22,7 +22,7 @@ Notele release-ului precizează deschis că probele practice A02 (NewsBlur pe do
 
 ## Sursa în lucru — după release-ul v1.6.9
 
-Tagul `v1.6.9` și pachetele release-ului sunt reperul exact al versiunii publice. Ramura `main` poate primi actualizări de documentație, pagini publice și manifeste WinGet după tag; acestea **nu fac parte din pachetele publice v1.6.9**. Un executabil recompilat local nu este binarul public v1.6.9. Pentru versiunea publică descarcă fișierele atașate release-ului.
+Tagul `v1.6.9.1` și pachetele release-ului sunt reperul exact al versiunii publice. Ramura `main` poate primi actualizări de documentație, pagini publice și manifeste WinGet după tag; acestea **nu fac parte din pachetele publice v1.6.9.1**. Un executabil recompilat local nu este binarul public v1.6.9. Pentru versiunea publică descarcă fișierele atașate release-ului.
 
 
 Modul WebReader folosește Microsoft Edge WebView2 Runtime, disponibil în Windows/Edge. Alertele după cuvinte-cheie nu fac parte din versiunea 1.6.9.
@@ -54,7 +54,7 @@ Poți instala aplicația cu instalatorul autonom sau o poți rula din arhiva por
 2. Pentru varianta portabilă, dezarhivează conținutul într-un folder și pornește Orizont.exe.
 3. Deschide Setări pentru limbă, voce, feeduri și configurarea opțională a cheilor API.
 
-Pachetele v1.6.9 includ runtime-ul .NET necesar și nu cer instalarea separată a .NET Desktop Runtime. Pentru siguranță, descarcă aplicația numai din release-ul oficial de mai sus.
+Pachetele v1.6.9.1 includ runtime-ul .NET necesar și nu cer instalarea separată a .NET Desktop Runtime. Pentru siguranță, descarcă aplicația numai din release-ul oficial de mai sus.
 
 ## Accesibilitate și raportarea problemelor
 

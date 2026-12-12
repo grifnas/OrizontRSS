@@ -20,7 +20,7 @@ if (-not (Test-Path -LiteralPath $executablePath -PathType Leaf))
 $version = (Get-Item -LiteralPath $executablePath).VersionInfo
 if ([string]::IsNullOrWhiteSpace($ExpectedFileVersion)) { $ExpectedFileVersion = $version.FileVersion }
 if ([string]::IsNullOrWhiteSpace($ExpectedProductVersion)) { $ExpectedProductVersion = $version.ProductVersion }
-$releaseNotesMatch = [regex]::Match($ExpectedProductVersion, '^(?<version>\d+\.\d+\.\d+)')
+$releaseNotesMatch = [regex]::Match($ExpectedProductVersion, '^(?<version>\d+\.\d+\.\d+(?:\.\d+)?)')
 if (-not $releaseNotesMatch.Success) { throw "Product version is not a valid release version: $ExpectedProductVersion" }
 $requiredReleaseNotes = "RELEASE-NOTES-$($releaseNotesMatch.Groups['version'].Value).md"
 
