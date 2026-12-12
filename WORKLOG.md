@@ -1,5 +1,31 @@
 # Jurnalul intervențiilor Orizont RSS
 
+## 2026-12-12 — Buton „Mai multe articole” și Ctrl+Shift+M (necomis, de testat)
+
+- Cerere: un buton „Mai multe”, ca la YouTube, cu aceeași combinație de taste, valabil și în celelalte ferestre cu buton de tip „Mai multe”.
+- Modificat: `MainWindow.xaml` (buton „Mai multe articole” în panoul Articole, sub filtre); `Services/Content/ShortcutBindings.cs` (comanda `LoadMore`, implicit Ctrl+Shift+M, configurabilă); `MainWindow.xaml.cs` (comanda încarcă articolele din feedul selectat); `Views/YouTubeSearchWindow.xaml.cs` și `Views/YouTubeChannelVideosWindow.xaml.cs` (aceeași combinație apasă „Mai multe rezultate” din fereastră); `Resources/UiStrings*.resx` (textul butonului și ajutorul, în cele opt limbi); `tests/ShortcutsSmoke/Program.cs` (24 de comenzi).
+- Verificat: `verify-source.ps1 -Mode Full` trecut; ShortcutsSmoke 107 verificări; localizare 1752 resurse. Neverificat în aplicație și cu JAWS.
+- Pentru feedul paginat, comanda este aceeași ca meniul Feeduri; în ferestrele YouTube, comanda este „Mai multe rezultate”.
+
+## 2026-12-12 — Mai multe articole din feedurile paginate (necomis, de testat)
+
+- Cerere: feedul `thehaikufoundation.org/category/features/moon-and-finger/feed/` dă doar 10 articole. Verificat: pagina 1 are 10 articole, fără link „pagina următoare”, dar `?paged=2` întoarce alte articole, iar titlul spune „Page 2 of 3”.
+- Modificat: `Models/Models.cs` (`Feed.NextFeedPage`, implicit 2; 0 când feedul nu mai are ce aduce); `Services/Rss/RssReader.cs` (`LoadPageAsync`: adaugă `paged=N` la adresă); `MainWindow.Refresh.cs` (`LoadMoreArticlesAsync`: îmbină pagina cu aceeași logică de la actualizare, aduce articolele noi și oprește paginarea la o pagină goală, fără articole noi sau la 404); `MainWindow.xaml` (intrarea „Încarcă mai multe articole din feedul selectat” în meniul Feeduri); `Resources/UiStrings*.resx` (cinci texte noi, în cele opt limbi).
+- Verificat: `verify-source.ps1 -Mode Full` trecut; localizare 1750 de resurse. Neverificat: comanda din aplicație și comportamentul cu JAWS.
+- De știut: paginarea merge pe feeduri WordPress (`?paged=N`). Pentru feedurile fără această convenție, prima încercare va primi o pagină identică sau 404 și paginarea se oprește.
+
+## 2026-12-01 — Căutare YouTube după URL direct
+
+- Îmbunătățire cerută: când se introduce URL-ul unui videoclip, aplicația solicită titlul prin endpointul public oEmbed YouTube, fără cheie API. Titlul real apare în lista de rezultate și este accesibil numelui elementului; dacă solicitarea eșuează ori nu există titlu, rămâne mesajul generic, iar videoclipul poate fi deschis în continuare.
+- Verificare suplimentară: CoreSmoke 374 verificări; validarea rapidă `verify-source.ps1 -Mode Quick -NoRestore` a trecut, inclusiv WorkflowSmoke 157, RulesSmoke 42, ShortcutsSmoke 103, AiProviderSmoke 76 și localizarea/codarea completă. Testul verifică URL-ul oEmbed și decodarea titlului. Confirmat de utilizator cu JAWS 2026: titlul real al videoclipului introdus prin URL se afișează corect.
+- Cerere confirmată: câmpul din fereastra „Caută pe YouTube” acceptă atât cuvinte-cheie, cât și URL-uri directe pentru videoclipuri, playlisturi și canale.
+- Implementare: `YouTubeLinkParser` detectează domenii YouTube permise, normalizează linkuri `watch`, `youtu.be`, `shorts`, `live`, `embed`, `playlist`, `channel/UC...`, `@handle`, vechile rute `/c/` și `/user/`, precum și fluxurile RSS YouTube cu `channel_id` sau `playlist_id`. Un URL necunoscut nu este trimis ca termen de căutare; se oferă un mesaj explicativ. Textul obișnuit păstrează căutarea actuală.
+- Comportament: selectorul trece automat la tipul recunoscut. Videoclipul devine un rezultat direct, cu comenzile existente de deschidere în Orizont/browser. Pentru playlisturi și canale, aplicația construiește feedul RSS, încearcă verificarea lui și permite abonarea numai dacă feedul are articole. Handle-ul de canal este rezolvat din pagina publică YouTube, cu pagina canonică și titlul canalului; dacă verificarea RSS eșuează, candidatul rămâne disponibil pentru reîncercare.
+- Accesibilitate/localizare: numele, HelpText-ul câmpului, mesajele de detectare și de eroare sunt localizate în română, engleză, spaniolă, franceză, germană, maghiară, italiană și portugheză braziliană. Confirmare practică a utilizatorului cu JAWS 2026: introducerea unui URL YouTube în câmpul de căutare funcționează.
+- Fișiere atinse: `Services/Rss/YouTubeLinkParser.cs`, `Services/Rss/YouTubeDirectLinkService.cs`, `Services/Rss/YouTubeChannelSearchService.cs`, `Views/YouTubeSearchWindow.xaml(.cs)`, toate cele opt `Resources/UiStrings*.resx`, `tests/CoreSmoke/Program.cs`, `WORKLOG.md`, `docs/PROJECT-STATUS.md`, `docs/ROADMAP.md`.
+- Verificare finală: `verify-source.ps1 -Mode Quick -NoRestore` trecut; compilare fără avertismente sau erori; CoreSmoke 372, WorkflowSmoke 157/157, RulesSmoke 42, ShortcutsSmoke 103, AiProviderSmoke 76, LocalizationSmoke 1.745 resurse și 1.528 texte UI sursă, verificarea calității traducerilor 12.215 valori / 29 ferestre / 6.636 texte vizibile sau accesibile în șapte limbi, eSpeak NG 132 voci / 104 variante; validatoarele de localizare, ghiduri, codare și consistență au trecut. Nu s-a creat distribuție, arhivă, tag sau release; 1.6.9 rămâne versiunea publicată.
+- Executabil de test în locația standard: `bin/Release/net8.0-windows10.0.17763.0/Orizont.exe`. Confirmarea cu JAWS 2026 este înregistrată; nu se pretinde aici verificarea separată a fiecărui format special de URL.
+
 ## 2026-11-20 — Actualizarea la 1.6.9 confirmată de utilizator
 
 - Confirmat de utilizator: actualizarea din fereastra „Actualizare disponibilă” a instalat 1.6.9, iar installerul funcționează conform așteptărilor.

@@ -120,6 +120,12 @@ public partial class YouTubeChannelVideosWindow : Window
 
     private void Window_KeyDown(object sender, KeyEventArgs e)
     {
+        if (ShortcutBindings.Matches("LoadMore", e.Key, Keyboard.Modifiers) && LoadMoreButton.IsEnabled)
+        {
+            LoadMore_Click(LoadMoreButton, new RoutedEventArgs());
+            e.Handled = true;
+            return;
+        }
         if (e.Key == Key.Escape) Close();
     }
 

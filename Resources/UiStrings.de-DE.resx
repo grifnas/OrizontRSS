@@ -5085,6 +5085,13 @@ Später lesen: {4}</value>
   <data name="Descărcarea transcriptului a eșuat cu eroarea {0}." xml:space="preserve"><value>Der Download des Transkripts ist mit Fehler {0} fehlgeschlagen.</value></data>
   <data name="Deschide fereastra de import transcript pentru videoclipul selectat." xml:space="preserve"><value>Öffnet das Transkriptimportfenster für das ausgewählte Video.</value></data>
   <data name="Importă transcript" xml:space="preserve"><value>Transkript importieren</value></data>
+  <data name="Mai multe articole" xml:space="preserve"><value>Mehr Artikel</value></data>
+  <data name="Încarcă următoarele articole din feedul selectat. Ctrl+Shift+M face același lucru." xml:space="preserve"><value>Lädt die nächsten Artikel aus dem ausgewählten Feed. Strg+Umschalt+M macht dasselbe.</value></data>
+  <data name="Încarcă mai multe articole din feedul selectat" xml:space="preserve"><value>Weitere Artikel aus dem ausgewählten Feed laden</value></data>
+  <data name="Se încarcă mai multe articole din feedul selectat..." xml:space="preserve"><value>Weitere Artikel aus dem ausgewählten Feed werden geladen...</value></data>
+  <data name="{0} articole noi din pagina următoare." xml:space="preserve"><value>{0} neue Artikel von der nächsten Seite.</value></data>
+  <data name="Nu mai există articole de încărcat din acest feed." xml:space="preserve"><value>Aus diesem Feed gibt es keine weiteren Artikel zum Laden.</value></data>
+  <data name="Mai multe articole nu pot fi încărcate: {0}" xml:space="preserve"><value>Weitere Artikel konnten nicht geladen werden: {0}</value></data>
   <data name="Tradu transcriptul de mai jos în limba: {0}. Păstrează rândurile și marcajele de timp, fără comentarii." xml:space="preserve"><value>Übersetze das folgende Transkript in diese Sprache: {0}. Behalte die Zeilen und Zeitmarken bei, ohne Kommentare.</value></data>
   <data name="Limba țintă a traducerii" xml:space="preserve"><value>Zielsprache der Übersetzung</value></data>
   <data name="Cu furnizorul AI implicit" xml:space="preserve"><value>Mit dem standardmäßigen KI-Anbieter</value></data>
@@ -5160,4 +5167,17 @@ Später lesen: {4}</value>
   <data name="Nu mai sunt videoclipuri de încărcat." xml:space="preserve"><value>Es gibt keine weiteren Videos zum Laden.</value></data>
   <data name="Videoclipurile canalului nu au putut fi citite: {0}" xml:space="preserve"><value>Die Videos des Kanals konnten nicht gelesen werden: {0}</value></data>
   <data name="Transcriptul nu a putut fi deschis: {0}" xml:space="preserve"><value>Das Transkript konnte nicht geöffnet werden: {0}</value></data>
+  <data name="Cuvinte-cheie sau adresă YouTube" xml:space="preserve"><value>Suchbegriffe oder YouTube-URL</value></data>
+  <data name="Tastează cuvinte-cheie sau lipește o adresă de canal, playlist ori videoclip YouTube și apasă Enter sau Caută." xml:space="preserve"><value>Geben Sie Suchbegriffe ein oder fügen Sie eine YouTube-Kanal-, Playlist- oder Video-URL ein und drücken Sie Enter oder Suchen.</value></data>
+  <data name="Introdu un cuvânt-cheie sau lipește o adresă YouTube." xml:space="preserve"><value>Geben Sie einen Suchbegriff ein oder fügen Sie eine YouTube-URL ein.</value></data>
+  <data name="Adresa introdusă nu este un link YouTube acceptat. Sunt recunoscute linkurile pentru videoclipuri, playlisturi și canale." xml:space="preserve"><value>Die eingegebene Adresse ist kein unterstützter YouTube-Link. Links zu Videos, Playlists und Kanälen werden erkannt.</value></data>
+  <data name="Videoclip din linkul YouTube" xml:space="preserve"><value>Video aus YouTube-Link</value></data>
+  <data name="Link de videoclip recunoscut. Rezultatul este pregătit pentru deschidere." xml:space="preserve"><value>YouTube-Video-Link erkannt. Das Ergebnis kann jetzt geöffnet werden.</value></data>
+  <data name="Link de playlist recunoscut. Se verifică fluxul RSS." xml:space="preserve"><value>YouTube-Playlist-Link erkannt. Der RSS-Feed wird überprüft.</value></data>
+  <data name="Link de canal recunoscut. Se verifică fluxul RSS." xml:space="preserve"><value>YouTube-Kanal-Link erkannt. Der RSS-Feed wird überprüft.</value></data>
+  <data name="Nu s-a putut identifica ID-ul canalului în pagina YouTube." xml:space="preserve"><value>Die Kanal-ID konnte auf der YouTube-Seite nicht ermittelt werden.</value></data>
+  <data name="Playlist din adresa YouTube" xml:space="preserve"><value>Playlist aus YouTube-URL</value></data>
+  <data name="Canal din adresa YouTube" xml:space="preserve"><value>Kanal aus YouTube-URL</value></data>
+  <data name="Link YouTube preluat. Feeduri RSS verificate: {0}; neverificate: {1}." xml:space="preserve"><value>YouTube-Link verarbeitet. RSS-Feeds überprüft: {0}; nicht überprüft: {1}.</value></data>
+  <data name="YouTube a limitat temporar accesul la canal. Încearcă din nou mai târziu." xml:space="preserve"><value>YouTube hat den Zugriff auf den Kanal vorübergehend eingeschränkt. Versuchen Sie es später erneut.</value></data>
 </root>

@@ -21,7 +21,7 @@ if (-not [string]::IsNullOrWhiteSpace($candidateVersion)) {
     if (-not $validCandidateState -or $status.candidateReleasePublished -ne $false) {
         throw 'Candidate must be either in preparation or locally packaged, and must remain unpublished.'
     }
-    if ($candidateVersion -notmatch '^(?<core>\d+\.\d+\.\d+)(?:-preview\.\d+)?$') {
+    if ($candidateVersion -notmatch '^(?<core>\d+\.\d+\.\d+(?:\.\d+)?)(?:-preview\.\d+)?$') {
         throw "Candidate version has an unsupported format: $candidateVersion."
     }
     $sourceVersion = $Matches.core
@@ -35,7 +35,7 @@ $expectedProjectVersion = if ([string]::IsNullOrWhiteSpace($candidateVersion)) {
 if (-not $projectVersionMatch.Success -or $projectVersionMatch.Groups['version'].Value -ne $expectedProjectVersion) {
     throw "CititorRSS.Jaws.csproj version does not match expected source version $expectedProjectVersion."
 }
-$expectedFileVersion = "$sourceVersion.0"
+$expectedFileVersion = if ($sourceVersion.Split(".").Count -eq 3) { "$sourceVersion.0" } else { $sourceVersion }
 foreach ($metadata in @(
     @{ Name = 'AssemblyVersion'; Expected = $expectedFileVersion },
     @{ Name = 'FileVersion'; Expected = $expectedFileVersion },
@@ -63,7 +63,7 @@ foreach ($metadata in @(
 $releaseNotesPath = Join-Path $projectRoot "RELEASE-NOTES-$version.md"
 if (-not (Test-Path -LiteralPath $releaseNotesPath -PathType Leaf)) { throw "Lipsesc notele release-ului $tag." }
 if (-not [string]::IsNullOrWhiteSpace($candidateVersion)) {
-    $candidateCore = [regex]::Match($candidateVersion, '^(?<core>\d+\.\d+\.\d+)(?:-preview\.\d+)?$').Groups['core'].Value
+    $candidateCore = [regex]::Match($candidateVersion, '^(?<core>\d+\.\d+\.\d+(?:\.\d+)?)(?:-preview\.\d+)?$').Groups['core'].Value
     $candidateNotesPath = Join-Path $projectRoot "RELEASE-NOTES-$candidateCore.md"
     if (-not (Test-Path -LiteralPath $candidateNotesPath -PathType Leaf)) { throw "Lipsesc notele de lucru ale candidatului $candidateVersion." }
     $candidateNotes = Get-Content -LiteralPath $candidateNotesPath -Raw -Encoding utf8

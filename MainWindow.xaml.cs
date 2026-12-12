@@ -1013,6 +1013,7 @@ public partial class MainWindow : Window
             case "Unread": ShowUnreadOverview_Click(this, e); break;
             case "FullText": LoadFullArticle_Click(this, e); break;
             case "ChannelVideos": ChannelVideos_Click(this, e); break;
+            case "LoadMore": LoadMoreArticles_Click(this, e); break;
             case "YouTubeSearch": YouTubeSearchDialog_Click(this, e); break;
             case "Search":
             case "SearchAlternate": FocusArticleSearch_Click(this, e); break;

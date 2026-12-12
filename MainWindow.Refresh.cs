@@ -1,3 +1,4 @@
+using System.Net;
 using System.Net.Http;
 using System.Diagnostics;
 using System.Globalization;
@@ -350,6 +351,52 @@ public partial class MainWindow
             _refreshCancellation = null;
             _refreshCompletion?.TrySetResult(true);
             _refreshCompletion = null;
+        }
+    }
+
+    private async void LoadMoreArticles_Click(object sender, RoutedEventArgs e) => await LoadMoreArticlesAsync();
+
+    // Feedurile paginate (WordPress) dau câte 10 articole; pagina următoare se cere la comandă, ca la YouTube.
+    private async Task LoadMoreArticlesAsync()
+    {
+        var feed = _feed;
+        if (feed is null) { Say(T("Alege mai întâi un feed.")); return; }
+        if (DemoFeedCatalog.IsLocal(feed)) { Say(T("Feedurile locale nu se actualizează de pe internet; articolele demonstrative sunt deja disponibile.")); return; }
+        if (feed.NextFeedPage <= 0) { Say(T("Nu mai există articole de încărcat din acest feed.")); return; }
+        if (_isRefreshing) { Say(T("O actualizare a feedurilor este deja în curs.")); return; }
+
+        Say(T("Se încarcă mai multe articole din feedul selectat..."));
+        try
+        {
+            var page = await _rss.LoadPageAsync(feed.Url, feed.NextFeedPage);
+            var downloaded = DuplicateCleaner.DeduplicateArticles(page, out _);
+            ArticleRules.SeedExisting(feed);
+            DateTimeOffset? retentionCutoff = _settings.AutoCleanupEnabled ? DateTimeOffset.Now.AddDays(-_settings.RetentionDays) : null;
+            var merge = ArticleRefreshMerge.Merge(feed.Articles, downloaded, retentionCutoff);
+            foreach (var article in merge.Articles) ArticleRules.ApplyIncoming(_settings.ArticleRules, feed, article);
+            feed.Articles = merge.Articles;
+
+            // O pagină goală sau fără niciun articol nou înseamnă că feedul nu mai are ce aduce; oprim paginarea.
+            feed.NextFeedPage = downloaded.Count == 0 || merge.NewlyReceived == 0 ? 0 : feed.NextFeedPage + 1;
+            await _store.SaveAsync(_feeds);
+
+            RefreshFeedList(feed);
+            _feed = feed;
+            RefreshArticleList(selectFirstWhenNoMatch: false);
+            Say(merge.NewlyReceived > 0
+                ? F("{0} articole noi din pagina următoare.", merge.NewlyReceived)
+                : T("Nu mai există articole de încărcat din acest feed."));
+        }
+        catch (HttpRequestException exception) when (exception.StatusCode == HttpStatusCode.NotFound)
+        {
+            // Pagina nu există: feedul are mai puține pagini decât s-a cerut până acum.
+            feed.NextFeedPage = 0;
+            await _store.SaveAsync(_feeds);
+            Say(T("Nu mai există articole de încărcat din acest feed."));
+        }
+        catch (Exception exception)
+        {
+            Say(F("Mai multe articole nu pot fi încărcate: {0}", Describe(exception)));
         }
     }
 }

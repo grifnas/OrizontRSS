@@ -5316,6 +5316,13 @@ Olvasás később: {4}</value>
   <data name="Descărcarea transcriptului a eșuat cu eroarea {0}." xml:space="preserve"><value>Az átirat letöltése a következő hibával meghiúsult: {0}.</value></data>
   <data name="Deschide fereastra de import transcript pentru videoclipul selectat." xml:space="preserve"><value>Megnyitja a kiválasztott videó átiratának importálási ablakát.</value></data>
   <data name="Importă transcript" xml:space="preserve"><value>Átirat importálása</value></data>
+  <data name="Mai multe articole" xml:space="preserve"><value>További cikkek</value></data>
+  <data name="Încarcă următoarele articole din feedul selectat. Ctrl+Shift+M face același lucru." xml:space="preserve"><value>A kiválasztott hírcsatorna következő cikkeit tölti be. A Ctrl+Shift+M ugyanezt teszi.</value></data>
+  <data name="Încarcă mai multe articole din feedul selectat" xml:space="preserve"><value>További cikkek betöltése a kiválasztott hírcsatornából</value></data>
+  <data name="Se încarcă mai multe articole din feedul selectat..." xml:space="preserve"><value>További cikkek betöltése a kiválasztott hírcsatornából...</value></data>
+  <data name="{0} articole noi din pagina următoare." xml:space="preserve"><value>{0} új cikk a következő oldalról.</value></data>
+  <data name="Nu mai există articole de încărcat din acest feed." xml:space="preserve"><value>Ebből a hírcsatornából nincs több betöltendő cikk.</value></data>
+  <data name="Mai multe articole nu pot fi încărcate: {0}" xml:space="preserve"><value>További cikkeket nem sikerült betölteni: {0}</value></data>
   <data name="Tradu transcriptul de mai jos în limba: {0}. Păstrează rândurile și marcajele de timp, fără comentarii." xml:space="preserve"><value>Fordítsd le az alábbi átiratot erre a nyelvre: {0}. Tartsd meg a sorokat és az időjelzéseket, megjegyzés nélkül.</value></data>
   <data name="Limba țintă a traducerii" xml:space="preserve"><value>A fordítás célnyelve</value></data>
   <data name="Cu furnizorul AI implicit" xml:space="preserve"><value>Az alapértelmezett MI-szolgáltatóval</value></data>
@@ -5391,4 +5398,17 @@ Olvasás később: {4}</value>
   <data name="Nu mai sunt videoclipuri de încărcat." xml:space="preserve"><value>Nincs több betölthető videó.</value></data>
   <data name="Videoclipurile canalului nu au putut fi citite: {0}" xml:space="preserve"><value>A csatorna videóit nem sikerült beolvasni: {0}</value></data>
   <data name="Transcriptul nu a putut fi deschis: {0}" xml:space="preserve"><value>Az átiratot nem sikerült megnyitni: {0}</value></data>
+  <data name="Cuvinte-cheie sau adresă YouTube" xml:space="preserve"><value>Kulcsszavak vagy YouTube-URL</value></data>
+  <data name="Tastează cuvinte-cheie sau lipește o adresă de canal, playlist ori videoclip YouTube și apasă Enter sau Caută." xml:space="preserve"><value>Írjon be kulcsszavakat, vagy illesszen be egy YouTube-csatorna, lejátszási lista vagy videó URL-címét, majd nyomja meg az Entert vagy a Keresés gombot.</value></data>
+  <data name="Introdu un cuvânt-cheie sau lipește o adresă YouTube." xml:space="preserve"><value>Írjon be egy kulcsszót, vagy illesszen be egy YouTube-URL-címet.</value></data>
+  <data name="Adresa introdusă nu este un link YouTube acceptat. Sunt recunoscute linkurile pentru videoclipuri, playlisturi și canale." xml:space="preserve"><value>A megadott cím nem támogatott YouTube-hivatkozás. A videókra, lejátszási listákra és csatornákra mutató hivatkozásokat ismeri fel a rendszer.</value></data>
+  <data name="Videoclip din linkul YouTube" xml:space="preserve"><value>Videó a YouTube-hivatkozásból</value></data>
+  <data name="Link de videoclip recunoscut. Rezultatul este pregătit pentru deschidere." xml:space="preserve"><value>A YouTube-videó hivatkozása felismerve. Az eredmény megnyitásra kész.</value></data>
+  <data name="Link de playlist recunoscut. Se verifică fluxul RSS." xml:space="preserve"><value>A YouTube-lejátszási lista hivatkozása felismerve. Az RSS-hírcsatorna ellenőrzése folyamatban.</value></data>
+  <data name="Link de canal recunoscut. Se verifică fluxul RSS." xml:space="preserve"><value>A YouTube-csatorna hivatkozása felismerve. Az RSS-hírcsatorna ellenőrzése folyamatban.</value></data>
+  <data name="Nu s-a putut identifica ID-ul canalului în pagina YouTube." xml:space="preserve"><value>Nem sikerült azonosítani a csatornaazonosítót a YouTube-oldalon.</value></data>
+  <data name="Playlist din adresa YouTube" xml:space="preserve"><value>Lejátszási lista a YouTube-URL-ből</value></data>
+  <data name="Canal din adresa YouTube" xml:space="preserve"><value>Csatorna a YouTube-URL-ből</value></data>
+  <data name="Link YouTube preluat. Feeduri RSS verificate: {0}; neverificate: {1}." xml:space="preserve"><value>YouTube-hivatkozás feldolgozva. Ellenőrzött RSS-hírcsatornák: {0}; nem ellenőrzöttek: {1}.</value></data>
+  <data name="YouTube a limitat temporar accesul la canal. Încearcă din nou mai târziu." xml:space="preserve"><value>A YouTube ideiglenesen korlátozta a csatornához való hozzáférést. Próbálja újra később.</value></data>
 </root>

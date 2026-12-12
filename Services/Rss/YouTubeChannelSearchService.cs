@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using AngleSharp.Html.Parser;
 using CititorRSS.Jaws.Localization;
 using CititorRSS.Jaws.Models;
 using static CititorRSS.Jaws.Services.Rss.YouTubeCommon;
@@ -115,6 +116,54 @@ public static class YouTubeChannelSearchService
 
     internal static string BuildChannelUrl(string channelId) =>
         $"https://www.youtube.com/channel/{Uri.EscapeDataString(channelId)}";
+
+    internal static Task<YouTubeChannelCandidate> ResolveChannelPageAsync(string channelUrl, CancellationToken cancellationToken = default) =>
+        ResolveChannelPageAsync(channelUrl, Client, cancellationToken);
+
+    internal static async Task<YouTubeChannelCandidate> ResolveChannelPageAsync(
+        string channelUrl,
+        HttpClient client,
+        CancellationToken cancellationToken = default)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Get, channelUrl);
+        request.Headers.Accept.ParseAdd("text/html,application/xhtml+xml");
+        request.Headers.TryAddWithoutValidation("Cookie", "CONSENT=YES+1; SOCS=CAI");
+
+        using var response = await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+        if (response.StatusCode is HttpStatusCode.TooManyRequests or HttpStatusCode.ServiceUnavailable)
+            throw new InvalidOperationException(UiText.Translate("YouTube a limitat temporar accesul la canal. Încearcă din nou mai târziu."));
+        if (!response.IsSuccessStatusCode)
+            throw new HttpRequestException(UiText.Format("YouTube a răspuns cu eroarea {0}.", (int)response.StatusCode));
+
+        var html = await ReadPageAsync(response.Content, cancellationToken).ConfigureAwait(false);
+        return ParseChannelPage(html);
+    }
+
+    internal static YouTubeChannelCandidate ParseChannelPage(string html)
+    {
+        var document = new HtmlParser().ParseDocument(html);
+        var channelId = document.QuerySelector("meta[itemprop='channelId']")?.GetAttribute("content")?.Trim() ?? string.Empty;
+        var canonicalUrl = document.QuerySelector("link[rel='canonical']")?.GetAttribute("href");
+        if (!YouTubeLinkParser.IsChannelId(channelId)
+            && YouTubeLinkParser.TryParse(canonicalUrl, out var canonicalLink)
+            && canonicalLink?.Kind == YouTubeLinkKind.Channel
+            && !canonicalLink.NeedsChannelResolution)
+        {
+            channelId = canonicalLink.Id;
+        }
+
+        if (!YouTubeLinkParser.IsChannelId(channelId))
+            throw new InvalidOperationException(UiText.Translate("Nu s-a putut identifica ID-ul canalului în pagina YouTube."));
+
+        var name = document.QuerySelector("meta[property='og:title']")?.GetAttribute("content")?.Trim()
+            ?? document.Title?.Trim()
+            ?? string.Empty;
+        const string youtubeSuffix = " - YouTube";
+        if (name.EndsWith(youtubeSuffix, StringComparison.OrdinalIgnoreCase))
+            name = name[..^youtubeSuffix.Length].Trim();
+
+        return new YouTubeChannelCandidate(string.IsNullOrWhiteSpace(name) ? channelId : name, channelId);
+    }
 
     private static void CollectChannelRenderers(JsonElement element, List<YouTubeChannelCandidate> found, HashSet<string> seen)
     {

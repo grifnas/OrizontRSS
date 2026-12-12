@@ -352,6 +352,7 @@ CheckPodcastSearchParsing();
 await CheckYouTubeChannelSearchAsync();
 await CheckYouTubePlaylistSearchAsync();
 await CheckYouTubeVideoSearchAsync();
+await CheckYouTubeDirectLinkAsync();
 CheckYouTubeTranscriptParsing();
 CheckYouTubePlaylistCandidate();
 Check(FeedDiscoveryService.NormalizeYouTubePlaylistAddress("https://www.youtube.com/playlist?list=PLabc123&si=x") == "https://www.youtube.com/feeds/videos.xml?playlist_id=PLabc123"
@@ -1081,6 +1082,21 @@ async Task CheckYouTubeVideoSearchAsync()
     var more = await CititorRSS.Jaws.Services.Rss.YouTubeVideoSearchService.SearchPageAsync("NASA launch", "en", "TOKEN123", continuationClient);
     Check(more.Videos.Count == 1 && more.ContinuationToken == "TOKEN456",
         "cererea paginii următoare returnează videoclipurile noi și jetonul următor");
+
+    var titleHandler = new UpdateSmokeHttpHandler(request =>
+    {
+        Check(request.RequestUri!.AbsoluteUri.Contains("youtube.com/oembed?url=", StringComparison.Ordinal)
+            && request.RequestUri.AbsoluteUri.Contains("format=json", StringComparison.Ordinal),
+            "titlul unui videoclip introdus prin URL se cere prin metadatele publice YouTube, fără API key");
+        return new HttpResponseMessage(HttpStatusCode.OK)
+        {
+            Content = new StringContent("{\"title\":\"NASA &amp; ESA launch\"}", Encoding.UTF8, "application/json")
+        };
+    });
+    using var titleClient = new HttpClient(titleHandler);
+    var directVideoTitle = await CititorRSS.Jaws.Services.Rss.YouTubeVideoSearchService.GetVideoTitleAsync("B_7EUmCxcvE", titleClient);
+    Check(directVideoTitle == "NASA & ESA launch",
+        "URL-ul direct al videoclipului afișează titlul public decodat în locul titlului generic");
 }
 
 void CheckYouTubeTranscriptParsing()
@@ -1381,6 +1397,77 @@ async Task RunDownloadLimitSmokeAsync()
     var largeReader = new RssReader(new UpdateSmokeHttpHandler(_ => new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(oversized) }));
     Check(await ThrowsUpdateAsync<HttpRequestException>(() => largeReader.LoadAsync("https://feed.example.test/huge.xml")),
         "un flux mai mare decât limita de dimensiune este refuzat fără a fi încărcat în memorie");
+}
+
+async Task CheckYouTubeDirectLinkAsync()
+{
+    Check(!YouTubeLinkParser.LooksLikeAddress("NASA Artemis") && !YouTubeLinkParser.TryParse("NASA Artemis", out _),
+        "textul obișnuit rămâne termen de căutare, nu adresă directă");
+    Check(YouTubeLinkParser.TryParse("https://www.youtube.com/watch?v=abcDEF12345&t=30", out var watch)
+        && watch is { Kind: YouTubeLinkKind.Video, Id: "abcDEF12345", CanonicalUrl: "https://www.youtube.com/watch?v=abcDEF12345" },
+        "linkul watch recunoaște ID-ul videoclipului și elimină parametrii de urmărire");
+    Check(YouTubeLinkParser.TryParse("youtu.be/abcDEF12345?t=30", out var shortLink)
+        && shortLink is { Kind: YouTubeLinkKind.Video, Id: "abcDEF12345" },
+        "linkul scurt youtu.be este acceptat fără schemă");
+    Check(YouTubeLinkParser.TryParse("https://youtube.com/shorts/abcDEF12345", out var shorts)
+        && shorts is { Kind: YouTubeLinkKind.Video, Id: "abcDEF12345" },
+        "linkul YouTube Shorts este recunoscut");
+    Check(YouTubeLinkParser.TryParse("https://www.youtube.com/playlist?list=PL1234567890abcdefghijk&si=tracking", out var playlist)
+        && playlist is { Kind: YouTubeLinkKind.Playlist, Id: "PL1234567890abcdefghijk", CanonicalUrl: "https://www.youtube.com/playlist?list=PL1234567890abcdefghijk" },
+        "linkul playlist recunoaște lista și elimină parametrii de urmărire");
+    Check(YouTubeLinkParser.TryParse("https://www.youtube.com/feeds/videos.xml?playlist_id=PL1234567890abcdefghijk", out var playlistFeedLink)
+        && playlistFeedLink is { Kind: YouTubeLinkKind.Playlist, Id: "PL1234567890abcdefghijk" },
+        "adresa RSS directă a unui playlist este recunoscută și normalizată la pagina playlistului");
+    Check(YouTubeLinkParser.TryParse("https://www.youtube.com/channel/UC1234567890123456789012", out var channel)
+        && channel is { Kind: YouTubeLinkKind.Channel, Id: "UC1234567890123456789012", NeedsChannelResolution: false },
+        "linkul cu ID de canal este recunoscut fără rezolvare suplimentară");
+    Check(YouTubeLinkParser.TryParse("https://www.youtube.com/feeds/videos.xml?channel_id=UC1234567890123456789012", out var channelFeedLink)
+        && channelFeedLink is { Kind: YouTubeLinkKind.Channel, Id: "UC1234567890123456789012" },
+        "adresa RSS directă a unui canal este recunoscută și normalizată la pagina canalului");
+    Check(YouTubeLinkParser.TryParse("www.youtube.com/@NASA/videos", out var handle)
+        && handle is { Kind: YouTubeLinkKind.Channel, Id: "@NASA", NeedsChannelResolution: true },
+        "adresa de canal cu @handle este recunoscută pentru rezolvare");
+    Check(!YouTubeLinkParser.TryParse("https://youtube.com.evil.example/watch?v=abcDEF12345", out _)
+        && YouTubeLinkParser.LooksLikeAddress("https://example.test/video"),
+        "domeniile false nu sunt acceptate, iar URL-urile necunoscute nu devin interogări textuale");
+
+    const string channelPage = "<html><head><link rel=\"canonical\" href=\"https://www.youtube.com/channel/UC1234567890123456789012\" />"
+        + "<meta property=\"og:title\" content=\"NASA - YouTube\" /></head></html>";
+    var parsedChannelPage = YouTubeChannelSearchService.ParseChannelPage(channelPage);
+    Check(parsedChannelPage.ChannelId == "UC1234567890123456789012" && parsedChannelPage.Name == "NASA",
+        "pagina unui canal cu handle rezolvă ID-ul canonic și numele afișat");
+
+    const string atom = "<feed xmlns=\"http://www.w3.org/2005/Atom\"><title>NASA YouTube</title><entry><id>v1</id><title>Videoclip nou</title><published>2026-10-28T12:00:00Z</published></entry></feed>";
+    var playlistReader = new RssReader(new UpdateSmokeHttpHandler(request =>
+    {
+        Check(request.RequestUri!.AbsoluteUri == "https://www.youtube.com/feeds/videos.xml?playlist_id=PL1234567890abcdefghijk",
+            "URL-ul de playlist este convertit în feedul RSS standard");
+        return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(atom, Encoding.UTF8, "application/atom+xml") };
+    }));
+    using var noRequestClient = new HttpClient(new UpdateSmokeHttpHandler(_ => throw new InvalidOperationException("Nu se aștepta acces la pagina canalului.")));
+    var playlistFeed = await YouTubeDirectLinkService.ResolveFeedAsync(playlist!, noRequestClient, playlistReader);
+    Check(playlistFeed.IsVerified && playlistFeed.Name == "NASA YouTube" && playlistFeed.ArticleCount == 1
+        && playlistFeed.WebPageUrl == "https://www.youtube.com/playlist?list=PL1234567890abcdefghijk",
+        "linkul direct al playlistului produce un feed normal verificat și ușor de abonat");
+
+    var channelClient = new HttpClient(new UpdateSmokeHttpHandler(request =>
+    {
+        Check(request.RequestUri!.AbsoluteUri == "https://www.youtube.com/@NASA"
+            && request.Headers.Contains("Cookie"),
+            "rezolvarea handle-ului cere pagina YouTube cu preferința de consimțământ deja folosită de aplicație");
+        return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(channelPage, Encoding.UTF8, "text/html") };
+    }));
+    var channelReader = new RssReader(new UpdateSmokeHttpHandler(request =>
+    {
+        Check(request.RequestUri!.AbsoluteUri == "https://www.youtube.com/feeds/videos.xml?channel_id=UC1234567890123456789012",
+            "handle-ul rezolvat este convertit în feedul RSS al ID-ului canonic");
+        return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(atom, Encoding.UTF8, "application/atom+xml") };
+    }));
+    var channelFeed = await YouTubeDirectLinkService.ResolveFeedAsync(handle!, channelClient, channelReader);
+    Check(channelFeed.IsVerified && channelFeed.Name == "NASA" && channelFeed.ArticleCount == 1
+        && channelFeed.WebPageUrl == "https://www.youtube.com/channel/UC1234567890123456789012",
+        "linkul de canal cu @handle se rezolvă și se verifică înainte de abonare");
+    channelClient.Dispose();
 }
 
 static async Task<bool> ThrowsUpdateAsync<TException>(Func<Task> action) where TException : Exception

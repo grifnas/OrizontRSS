@@ -21,6 +21,7 @@
           <MenuItem Header="Actualizare">
             <MenuItem Header="Actualizează feedul selectat" Click="Refresh_Click" />
             <MenuItem Header="Actualizează toate feedurile" Click="RefreshAll_Click" />
+            <MenuItem Header="Încarcă mai multe articole din feedul selectat" Click="LoadMoreArticles_Click" />
             <MenuItem x:Name="StopRefreshMenuItem" Header="Oprește actualizarea în curs" InputGestureText="Escape" Click="StopRefresh_Click" />
             <MenuItem x:Name="RetryFailedMenuItem" Header="Reîncearcă feedurile cu eroare" Click="RetryFailed_Click" />
           </MenuItem>
@@ -92,6 +93,7 @@
           <StackPanel DockPanel.Dock="Top" Margin="4">
             <Label Content="Caută în articole" Target="{Binding ElementName=ArticleSearch}" />
             <TextBox x:Name="ArticleSearch" TabIndex="4" IsTabStop="False" PreviewKeyDown="ArticleSearch_PreviewKeyDown" KeyDown="ArticleSearch_KeyDown" TextChanged="ArticleSearch_TextChanged" AutomationProperties.Name="Caută în articole" AutomationProperties.HelpText="Caută în titlu, sursă și conținutul RSS. Tab trece la butonul Filtre articole. Ctrl+F sau F3 mută focusul aici. Escape golește căutarea." />
+            <Button x:Name="LoadMoreArticlesButton" Content="Mai multe articole" Click="LoadMoreArticles_Click" Margin="0,4,0,0" AutomationProperties.Name="Mai multe articole" AutomationProperties.HelpText="Încarcă următoarele articole din feedul selectat. Ctrl+Shift+M face același lucru." />
             <Button x:Name="ArticleFiltersButton" TabIndex="5" Content="Filtre articole…" Click="ArticleFilters_Click" AutomationProperties.Name="Filtre articole" AutomationProperties.HelpText="Deschide dialogul pentru starea, perioada și eticheta articolelor. Ctrl+Shift+F deschide același dialog." />
             <Button x:Name="MarkAllDisplayedReadButton" TabIndex="6" Content="Marchează toate articolele afișate ca citite" Click="MarkAllDisplayedRead_Click" AutomationProperties.Name="Marchează toate articolele afișate ca citite" AutomationProperties.HelpText="Marchează ca citite numai articolele vizibile după filtrele curente." />
             <TextBlock x:Name="ArticleFilterSummary" Text="Filtre active: niciunul" Style="{StaticResource SecondaryTextStyle}" Margin="6,4,6,8" AutomationProperties.Name="Rezumatul filtrelor articolelor" />

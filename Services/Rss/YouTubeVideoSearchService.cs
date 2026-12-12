@@ -26,6 +26,26 @@ public static class YouTubeVideoSearchService
     internal static Task<List<YouTubeVideoCandidate>> SearchAsync(string query, string language, CancellationToken cancellationToken = default) =>
         SearchAsync(query, language, Client, cancellationToken);
 
+    internal static Task<string> GetVideoTitleAsync(string videoId, CancellationToken cancellationToken = default) =>
+        GetVideoTitleAsync(videoId, Client, cancellationToken);
+
+    internal static async Task<string> GetVideoTitleAsync(string videoId, HttpClient client, CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(videoId) || !VideoIdPattern.IsMatch(videoId))
+            throw new ArgumentException("ID-ul videoclipului YouTube nu este valid.", nameof(videoId));
+
+        var videoUrl = $"https://www.youtube.com/watch?v={Uri.EscapeDataString(videoId)}";
+        var requestUrl = $"https://www.youtube.com/oembed?url={Uri.EscapeDataString(videoUrl)}&format=json";
+        using var request = new HttpRequestMessage(HttpMethod.Get, requestUrl);
+        request.Headers.Accept.ParseAdd("application/json");
+        using var response = await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+        response.EnsureSuccessStatusCode();
+        using var document = JsonDocument.Parse(await ReadPageAsync(response.Content, cancellationToken).ConfigureAwait(false));
+        return document.RootElement.TryGetProperty("title", out var title)
+            ? WebUtility.HtmlDecode(title.GetString() ?? string.Empty).Trim()
+            : string.Empty;
+    }
+
     internal static async Task<List<YouTubeVideoCandidate>> SearchAsync(
         string query,
         string language,

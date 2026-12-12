@@ -78,9 +78,27 @@ public partial class YouTubeSearchWindow : Window
         var query = Keywords.Text.Trim();
         if (string.IsNullOrWhiteSpace(query))
         {
-            StatusText.Text = T("Tastează un cuvânt-cheie pentru căutarea pe YouTube.");
+            StatusText.Text = T("Introdu un cuvânt-cheie sau lipește o adresă YouTube.");
             Keywords.Focus();
             return;
+        }
+
+        YouTubeDirectLink? directLink = null;
+        if (YouTubeLinkParser.LooksLikeAddress(query) && !YouTubeLinkParser.TryParse(query, out directLink))
+        {
+            StatusText.Text = T("Adresa introdusă nu este un link YouTube acceptat. Sunt recunoscute linkurile pentru videoclipuri, playlisturi și canale.");
+            Keywords.Focus();
+            return;
+        }
+
+        if (directLink is not null)
+        {
+            SearchType.SelectedIndex = directLink.Kind switch
+            {
+                YouTubeLinkKind.Video => TypeVideosIndex,
+                YouTubeLinkKind.Playlist => TypePlaylistsIndex,
+                _ => TypeChannelsIndex
+            };
         }
 
         if (_searchCancellation is not null) return;
@@ -93,7 +111,44 @@ public partial class YouTubeSearchWindow : Window
         try
         {
             var language = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-            if (SearchType.SelectedIndex == TypeChannelsIndex)
+            if (directLink?.Kind == YouTubeLinkKind.Video)
+            {
+                _videoQuery = string.Empty;
+                _videoContinuation = string.Empty;
+                var videoTitle = string.Empty;
+                try
+                {
+                    videoTitle = await YouTubeVideoSearchService.GetVideoTitleAsync(directLink.Id, cancellation.Token);
+                }
+                catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
+                {
+                    return;
+                }
+                catch
+                {
+                    // Keep the direct link usable if YouTube does not provide public oEmbed metadata.
+                }
+                if (string.IsNullOrWhiteSpace(videoTitle))
+                    videoTitle = T("Videoclip din linkul YouTube");
+                _videoResults = new ObservableCollection<YouTubeVideoSearchService.YouTubeVideoCandidate>
+                {
+                    new(videoTitle, directLink.Id, string.Empty)
+                };
+                _videoIds.Add(directLink.Id);
+                Results.ItemsSource = _videoResults;
+                StatusText.Text = T("Link de videoclip recunoscut. Rezultatul este pregătit pentru deschidere.");
+            }
+            else if (directLink is not null)
+            {
+                StatusText.Text = T(directLink.Kind == YouTubeLinkKind.Playlist
+                    ? "Link de playlist recunoscut. Se verifică fluxul RSS."
+                    : "Link de canal recunoscut. Se verifică fluxul RSS.");
+                var feed = await YouTubeDirectLinkService.ResolveFeedAsync(directLink, cancellation.Token);
+                Results.ItemsSource = new[] { feed };
+                StatusText.Text = F("Link YouTube preluat. Feeduri RSS verificate: {0}; neverificate: {1}.",
+                    feed.IsVerified ? 1 : 0, feed.IsVerified ? 0 : 1);
+            }
+            else if (SearchType.SelectedIndex == TypeChannelsIndex)
             {
                 StatusText.Text = T("Se caută canale YouTube. Cuvintele căutate sunt trimise la YouTube.");
                 var found = await YouTubeChannelSearchService.SearchAsync(query, language, cancellation.Token);
@@ -474,6 +529,12 @@ public partial class YouTubeSearchWindow : Window
 
     private void Window_KeyDown(object sender, KeyEventArgs e)
     {
+        if (ShortcutBindings.Matches("LoadMore", e.Key, Keyboard.Modifiers) && LoadMoreButton.IsVisible && LoadMoreButton.IsEnabled)
+        {
+            LoadMore_Click(LoadMoreButton, new RoutedEventArgs());
+            e.Handled = true;
+            return;
+        }
         if (e.Key != Key.Escape) return;
         Close();
         e.Handled = true;

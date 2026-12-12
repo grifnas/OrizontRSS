@@ -1,5 +1,13 @@
 # Orizont RSS — stare și istoric de proiect
 
+## 2026-12-01 — URL-uri YouTube directe în căutare (nepublicat)
+
+- Pentru linkul direct al unui videoclip, lista încearcă acum să preia titlul prin metadatele publice YouTube, fără API key; dacă YouTube nu răspunde cu titlu, rămâne textul generic și linkul este utilizabil. CoreSmoke: 374; `verify-source.ps1 -Mode Quick -NoRestore` a trecut. Confirmat de utilizator cu JAWS 2026: titlul real se afișează corect.
+- Câmpul „Caută pe YouTube” acceptă acum și URL-uri directe de videoclip, playlist sau canal, pe lângă termeni de căutare. Sunt recunoscute linkurile standard, scurte, Shorts/live/embed, playlist, canal cu ID, `@handle`, rutele vechi `/c/` și `/user/` și feedurile RSS YouTube.
+- Selectorul tipului de căutare se adaptează tipului linkului. Linkurile video sunt oferite ca rezultat direct cu comenzile existente de deschidere. Linkurile de canal/playlist sunt convertite în feed RSS și verificate; adăugarea rămâne permisă numai când feedul este funcțional. Pentru `@handle`, aplicația rezolvă ID-ul canonic din pagina publică. URL-urile care nu sunt YouTube sau au un format nerecunoscut sunt respinse cu mesaj clar; căutarea după text simplu rămâne neschimbată.
+- Build Release fără avertismente/erori; `verify-source.ps1 -Mode Quick -NoRestore` trecut, inclusiv 372 CoreSmoke, 157 WorkflowSmoke, 42 RulesSmoke, 103 ShortcutsSmoke, 76 AiProviderSmoke și localizare completă: 1.745 chei în fiecare din opt limbi. Nu s-a creat distribuție. Versiunea publicată rămâne 1.6.9.
+- Executabilul local de test este `bin/Release/net8.0-windows10.0.17763.0/Orizont.exe`. Utilizatorul a confirmat cu JAWS 2026 că introducerea unui URL YouTube în câmpul de căutare funcționează. Confirmarea nu afirmă separat testarea fiecărui format rar de URL.
+
 ## 2026-11-18 — Scurtături YouTube confirmate cu JAWS
 
 - Confirmat de utilizator: Ctrl+Alt+V deschide lista videoclipurilor canalului YouTube, iar Ctrl+Alt+Y deschide dialogul de căutare YouTube. Ambele sunt în sursă, nepublicate.

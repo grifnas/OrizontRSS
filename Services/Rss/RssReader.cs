@@ -57,6 +57,16 @@ public sealed class RssReader
         (await LoadIfChangedAsync(url, null, null, cancellationToken).ConfigureAwait(false)).Articles;
 
     /// <summary>
+    /// Articolele paginii N a unui feed paginat (WordPress: adresa cu <c>paged=N</c>). Pagina 1 este feedul obișnuit.
+    /// </summary>
+    public Task<List<Article>> LoadPageAsync(string url, int page, CancellationToken cancellationToken = default)
+    {
+        if (page <= 1) return LoadAsync(url, cancellationToken);
+        var separator = url.Contains('?', StringComparison.Ordinal) ? "&" : "?";
+        return LoadAsync($"{url}{separator}paged={page}", cancellationToken);
+    }
+
+    /// <summary>
     /// Descarcă fluxul numai dacă s-a schimbat: trimite versiunea reținută (ETag / Last-Modified);
     /// la răspunsul 304 nu se descarcă și nu se citește nimic. Citirea XML-ului se face în afara
     /// firului interfeței.

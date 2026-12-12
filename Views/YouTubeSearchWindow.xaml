@@ -25,8 +25,8 @@
           </Grid.ColumnDefinitions>
 
           <StackPanel Grid.Column="0" Margin="0,0,8,0">
-            <Label Content="Cuvinte-cheie" Target="{Binding ElementName=Keywords}" />
-            <TextBox x:Name="Keywords" KeyDown="Keywords_KeyDown" AutomationProperties.Name="Cuvinte-cheie pentru căutarea pe YouTube" AutomationProperties.HelpText="Tastați un termen și apăsați Enter sau Caută." />
+            <Label Content="Cuvinte-cheie sau adresă YouTube" Target="{Binding ElementName=Keywords}" />
+            <TextBox x:Name="Keywords" KeyDown="Keywords_KeyDown" AutomationProperties.Name="Cuvinte-cheie sau adresă YouTube" AutomationProperties.HelpText="Tastează cuvinte-cheie sau lipește o adresă de canal, playlist ori videoclip YouTube și apasă Enter sau Caută." />
           </StackPanel>
 
           <StackPanel Grid.Column="1" Margin="0,0,8,0">

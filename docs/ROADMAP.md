@@ -1,5 +1,12 @@
 # Foaia de parcurs Orizont RSS
 
+## 2026-12-01 — URL direct în căutarea YouTube
+
+- La linkurile directe de videoclip, titlul este preluat acum prin metadatele publice YouTube, fără API key; în caz de eșec se păstrează numele generic de rezervă. CoreSmoke 374 și validarea rapidă au trecut. Utilizatorul a confirmat cu JAWS 2026 că titlul real se afișează corect.
+- Implementat local, fără API key: același câmp acceptă text de căutare sau URL video, playlist și canal. Sunt acceptate și linkurile RSS YouTube; linkurile `@handle` sunt rezolvate la ID-ul canonic al canalului.
+- Feedurile directe de canale/playlisturi sunt verificate înainte de abonare; rezultatele neverificate rămân vizibile și se pot reverifica. Un URL necunoscut primește o explicație, iar căutarea text rămâne neschimbată.
+- Verificare automată completă reușită; utilizatorul a confirmat că introducerea URL-ului funcționează cu JAWS 2026. Nu s-a creat distribuție; verificarea separată a tuturor formatelor rare de URL nu este pretinsă.
+
 ## Opțiuni posibile, nefiind prioritare (noiembrie 2026)
 
 Idei notate pentru mai târziu. Nu sunt în lucru și nu au termen.

@@ -28,6 +28,8 @@ public sealed class Feed
     /// <summary>Versiunea fluxului confirmată de server (ETag / Last-Modified), pentru răspunsul „nimic nou”.</summary>
     public string? RssETag { get; set; }
     public DateTimeOffset? RssLastModified { get; set; }
+    // Pagina următoare de articole (WordPress: ?paged=N). 0 înseamnă că feedul nu mai are pagini de încărcat.
+    public int NextFeedPage { get; set; } = 2;
     public List<Article> Articles { get; set; } = [];
     public HashSet<string> AutomationSeen { get; set; } = [];
     public bool HasThreeMonthSilence => DateTimeOffset.Now - (LastArticleReceivedOn ?? LastSuccessfulUpdate ?? AddedOn) >= TimeSpan.FromDays(90);
