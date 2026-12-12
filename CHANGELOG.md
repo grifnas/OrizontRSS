@@ -2,10 +2,12 @@
 
 Acest fișier descrie numai ultima versiune publicată și lucrările ulterioare încă nepublicate. Istoricul mai vechi poate fi recuperat din istoricul Git și din release-urile publice anterioare; nu este copiat în această pagină activă.
 
-## Versiunea publicată v1.6.9.1 — 12 decembrie 2026
+## Versiunea publicată v1.6.9.2 — 12 decembrie 2026
 
-Release-ul public v1.6.9.1 este disponibil pe [GitHub Releases](https://github.com/grifnas/OrizontRSS/releases/tag/v1.6.9.1). Notele complete sunt în release-ul de pe GitHub.
+Release-ul public v1.6.9.2 este disponibil pe [GitHub Releases](https://github.com/grifnas/OrizontRSS/releases/tag/v1.6.9.2). Notele complete sunt în [RELEASE-NOTES-1.6.9.2.md](RELEASE-NOTES-1.6.9.2.md).
 
+- Arhiva sursă 1.6.9.2 este completă. Versiunea 1.6.9.1 nu avea două fișiere ale căutării directe pe YouTube.
+- System.Text.Json este actualizat la 10.0.16 (GHSA-jhxf-6qff-p2jg).
 - Panoul Articole are butonul „Mai multe articole”, care aduce următoarea pagină a feedurilor paginate (de exemplu WordPress), cu articolele noi adăugate la lista locală.
 - Ctrl+Shift+M face același lucru în fereastra principală și apasă „Mai multe rezultate” în căutarea YouTube și în lista videoclipurilor unui canal.
 - Meniul Feeduri are „Încarcă mai multe articole din feedul selectat”.

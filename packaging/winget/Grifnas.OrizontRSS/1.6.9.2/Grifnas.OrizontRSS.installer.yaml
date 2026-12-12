@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.28.0.schema.json
 PackageIdentifier: Grifnas.OrizontRSS
-PackageVersion: 1.6.9.1
+PackageVersion: 1.6.9.2
 InstallerType: zip
 NestedInstallerType: portable
 NestedInstallerFiles:
@@ -8,7 +8,7 @@ NestedInstallerFiles:
   PortableCommandAlias: orizont-rss
 Installers:
 - Architecture: x64
-  InstallerUrl: https://github.com/grifnas/OrizontRSS/releases/download/v1.6.9.1/Orizont-RSS-1.6.9.1-win-x64.zip
-  InstallerSha256: ADA17A27BB868F8E755974606A29C4DB41E472BD3B7C366545CB7C465D64052E
+  InstallerUrl: https://github.com/grifnas/OrizontRSS/releases/download/v1.6.9.2/Orizont-RSS-1.6.9.2-win-x64.zip
+  InstallerSha256: 0364622B366CED34DE6DD4D272224AF3142DF4A5A61EAA2C131BF13E004602C4
 ManifestType: installer
 ManifestVersion: 1.28.0
