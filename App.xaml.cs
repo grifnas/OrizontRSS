@@ -3,6 +3,7 @@ using System.Text;
 using System.Windows;
 using System.Windows.Threading;
 using CititorRSS.Jaws.Services;
+using CititorRSS.Jaws.Services.Statistics;
 using CititorRSS.Jaws.Localization;
 
 namespace CititorRSS.Jaws;
@@ -49,6 +50,8 @@ public partial class App : Application
         base.OnStartup(e);
         var window = new MainWindow();
         MainWindow = window;
+        // Prima pornire se numără după încărcarea ferestrei principale, o singură dată pe profil.
+        window.Loaded += (_, _) => PontesStatistics.RecordOnce(PontesAction.FirstRun);
         window.Show();
     }
 

@@ -1,3 +1,4 @@
+using CititorRSS.Jaws.Services.Statistics;
 using System.Net.Http;
 using System.Diagnostics;
 using System.Globalization;
@@ -847,6 +848,7 @@ public partial class MainWindow : Window
                     await ArticleCommands.SaveAsync();
                     return refreshed;
                 });
+            PontesStatistics.Record(PontesAction.ArticleOpen);
             Say("Articolul este deschis în cititorul Orizont.");
         }
         catch (Exception exception)
@@ -862,6 +864,7 @@ public partial class MainWindow : Window
         try
         {
             BrowserReaderService.OpenOriginal(_article.Link);
+            PontesStatistics.Record(PontesAction.ArticleOpen);
             Say("Pagina originală a articolului a fost deschisă în browserul implicit.");
         }
         catch (Exception exception)
@@ -882,6 +885,7 @@ public partial class MainWindow : Window
             foreach (var copy in RelatedArticleCopies([_article])) copy.IsRead = true;
             Articles.Items.Refresh();
             await ArticleCommands.SaveAsync();
+            PontesStatistics.Record(PontesAction.ArticleOpen);
             Say(mode == BrowserOpenMode.ReadingMode
                 ? T("Articolul a fost trimis în modul Citire Microsoft Edge. Dacă pagina este compatibilă, reclamele și elementele inutile sunt eliminate.")
                 : T("Microsoft Edge nu a fost găsit. Articolul a fost deschis normal în browserul implicit."));
@@ -1285,11 +1289,20 @@ public partial class MainWindow : Window
     {
         await OpenSettingsAsync(SettingsWindow.SettingsSection.Voice);
     }
+    private static bool HasAnyAiKey(AppSettings settings) =>
+        !string.IsNullOrWhiteSpace(settings.EncryptedOpenAiKey) ||
+        !string.IsNullOrWhiteSpace(settings.EncryptedGeminiKey) ||
+        !string.IsNullOrWhiteSpace(settings.EncryptedMistralKey) ||
+        !string.IsNullOrWhiteSpace(settings.EncryptedDeepSeekKey);
+
     private async Task OpenSettingsAsync(SettingsWindow.SettingsSection section)
     {
         var dialog = new SettingsWindow(_settings, section) { Owner = this };
+        var hadAiKey = HasAnyAiKey(_settings);
         if (dialog.ShowDialog() != true) return;
         await _store.SaveSettingsAsync(_settings);
+        // Tranziția de la nicio cheie AI la prima cheie salvată; contorul se trimite o singură dată pe profil.
+        if (!hadAiKey && HasAnyAiKey(_settings)) PontesStatistics.RecordOnce(PontesAction.AiConfigured);
         ConfigureNewsBlurAutoSync();
         _speech?.Configure(SpeechConfigurationFromSettings(_settings));
         SoundAlertService.Configure(_settings.SoundAlertsEnabled, _settings.SoundTheme);

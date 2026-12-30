@@ -1,3 +1,4 @@
+using CititorRSS.Jaws.Services.Statistics;
 using System.IO;
 using System.Diagnostics;
 using System.Text;
@@ -383,7 +384,7 @@ public partial class YouTubeTranscriptWindow : Window
             }
             var prompt = $"{F("Tradu transcriptul de mai jos în limba: {0}. Păstrează rândurile și marcajele de timp, fără comentarii.", targetName)}\n\n{source}";
             var instructions = settings.AiInstructions;
-            translate = cancellation => new AiProviderService().GenerateAsync(provider, aiKey, model, instructions, prompt, cancellation);
+            translate = cancellation => PontesStatistics.CountAiResponseAsync(() => new AiProviderService().GenerateAsync(provider, aiKey, model, instructions, prompt, cancellation));
         }
 
         var cancellation = new CancellationTokenSource();

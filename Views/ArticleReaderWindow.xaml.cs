@@ -1,3 +1,4 @@
+using CititorRSS.Jaws.Services.Statistics;
 using System.Windows.Automation;
 using System.Diagnostics;
 using System.IO;
@@ -592,14 +593,14 @@ public partial class ArticleReaderWindow : Window
         try
         {
             SetStatus(T("Se pregătește articolul în cititorul Orizont."));
-            var response = await new AiProviderService().GenerateAsync(provider, key, model, _settings.AiInstructions, prompt);
+            var response = await PontesStatistics.CountAiResponseAsync(() => new AiProviderService().GenerateAsync(provider, key, model, _settings.AiInstructions, prompt));
             SoundAlertService.Play(SoundEvent.AiReady);
             var responseWindow = CreateAiResponseWindow(
                 title,
                 response,
                 providerName,
                 isTranslation,
-                followUp => new AiProviderService().GenerateAsync(provider, key, model, _settings.AiInstructions, $"{prompt}\n\n{followUp}"),
+                followUp => PontesStatistics.CountAiResponseAsync(() => new AiProviderService().GenerateAsync(provider, key, model, _settings.AiInstructions, $"{prompt}\n\n{followUp}")),
                 async noteContent =>
                 {
                     _article.AiNotes ??= [];

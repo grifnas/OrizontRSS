@@ -1,3 +1,4 @@
+using CititorRSS.Jaws.Services.Statistics;
 using System.Net.Http;
 using System.Diagnostics;
 using System.Globalization;
@@ -92,7 +93,7 @@ public partial class MainWindow
             string response;
             try
             {
-                response = await new AiProviderService().GenerateAsync(provider, key, model, _settings.AiInstructions, prompt, cancellation.Token);
+                response = await PontesStatistics.CountAiResponseAsync(() => new AiProviderService().GenerateAsync(provider, key, model, _settings.AiInstructions, prompt, cancellation.Token));
             }
             finally
             {
@@ -106,7 +107,7 @@ public partial class MainWindow
                 response,
                 article.Title,
                 article.Link,
-                followUp => new AiProviderService().GenerateAsync(provider, key, model, _settings.AiInstructions, $"{initialPrompt}\n\n{followUp}"),
+                followUp => PontesStatistics.CountAiResponseAsync(() => new AiProviderService().GenerateAsync(provider, key, model, _settings.AiInstructions, $"{initialPrompt}\n\n{followUp}")),
                 async noteContent =>
                 {
                     article.AiNotes ??= [];

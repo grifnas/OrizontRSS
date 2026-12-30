@@ -1,3 +1,4 @@
+using CititorRSS.Jaws.Services.Statistics;
 using System.Net;
 using System.Net.Http;
 using System.Diagnostics;
@@ -235,6 +236,7 @@ public partial class MainWindow
                         feed.LastError = null;
                         feed.LastSuccessfulUpdate = DateTimeOffset.Now;
                         successes++;
+                        PontesStatistics.Record(PontesAction.FeedRefresh);
                         continue;
                     }
                     var downloaded = DuplicateCleaner.DeduplicateArticles(downloadResult.Articles, out _);
@@ -256,6 +258,7 @@ public partial class MainWindow
                     feed.LastSuccessfulUpdate = DateTimeOffset.Now;
                     if (newlyReceived > 0) feed.LastArticleReceivedOn = DateTimeOffset.Now;
                     successes++;
+                    PontesStatistics.Record(PontesAction.FeedRefresh);
                 }
                 catch (OperationCanceledException) when (_refreshCancellation.IsCancellationRequested)
                 {

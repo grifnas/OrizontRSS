@@ -1,3 +1,4 @@
+using CititorRSS.Jaws.Services.Statistics;
 using System.Windows;
 using System.Windows.Controls;
 using CititorRSS.Jaws.Services.Content;
@@ -38,10 +39,18 @@ public partial class MainWindow
     /// <summary>Pentru videoclipuri YouTube afișează descrierea din feed, fără să descarce pagina de vizionare.</summary>
     private Task<string> LoadReadableForArticleAsync(Article article, string link)
     {
-        if (!RssReader.IsVideoPlatformUrl(link)) return ArticleCommands.LoadReadableAsync(link);
+        if (!RssReader.IsVideoPlatformUrl(link)) return LoadFullTextAsync(link);
         var note = T("Acesta este un videoclip. Afișăm descrierea din feed. Ca să-l urmărești, folosește „Deschide pagina originală în browser”.");
         var description = RssReader.CleanReadableContent(article.Content, article.Title);
         return Task.FromResult(string.IsNullOrWhiteSpace(description) ? note : note + "\n\n" + description);
+    }
+
+    /// <summary>Numără textul integral numai după ce a fost obținut din sursa articolului.</summary>
+    private async Task<string> LoadFullTextAsync(string link)
+    {
+        var text = await ArticleCommands.LoadReadableAsync(link);
+        if (!string.IsNullOrWhiteSpace(text)) PontesStatistics.Record(PontesAction.FullText);
+        return text;
     }
 
     /// <summary>La închiderea Cititorului, focusul revine pe articolul deschis, nu la începutul listei.</summary>
