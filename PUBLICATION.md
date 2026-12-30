@@ -2,14 +2,14 @@
 
 ## Ultimul release public
 
-- Versiune: **v1.6.9.2**, publicată la 12 decembrie 2026.
-- Release oficial: [github.com/grifnas/OrizontRSS/releases/tag/v1.6.9.2](https://github.com/grifnas/OrizontRSS/releases/tag/v1.6.9.2)
+- Versiune: **v1.6.9.3**, publicată la 30 decembrie 2026.
+- Release oficial: [github.com/grifnas/OrizontRSS/releases/tag/v1.6.9.3](https://github.com/grifnas/OrizontRSS/releases/tag/v1.6.9.3)
 - Pagina de prezentare: [grifnas.github.io/OrizontRSS](https://grifnas.github.io/OrizontRSS/)
-- Codul exact al versiunii: [tagul v1.6.9.2](https://github.com/grifnas/OrizontRSS/tree/v1.6.9.2)
-- Commitul tagului v1.6.9.2: `a1d6ab8`, din care s-au construit pachetele. Ramura `main` conține acest commit și actualizările ulterioare, de documentație și de manifeste.
-- Installer autonom offline: `OrizontSetup-1.6.9.2.exe` — 253.005.289 bytes; SHA-256 `AE6CB525A625CE6323C757AF9DB9E1152152C884A04708FD1837F770592ED69F`.
-- Variantă portabilă: `Orizont-RSS-1.6.9.2-win-x64.zip` — 91.209.092 bytes; SHA-256 `0364622B366CED34DE6DD4D272224AF3142DF4A5A61EAA2C131BF13E004602C4`.
-- Arhivă sursă: `Orizont-RSS-1.6.9.2-source.zip` — 14.748.936 bytes; SHA-256 `DE150E19CC1C1B0DF08470523723D946D49DFD6A367C1CF7BD5943F790EF171B`.
+- Codul exact al versiunii: [tagul v1.6.9.3](https://github.com/grifnas/OrizontRSS/tree/v1.6.9.3)
+- Commitul tagului v1.6.9.3: `54870db`, din care s-au construit pachetele. Ramura `main` conține acest commit și actualizările ulterioare, de documentație și de manifeste.
+- Installer autonom offline: `OrizontSetup-1.6.9.3.exe` — 253.009.385 bytes; SHA-256 `5E970DBB9B5C41398E5DBE4CA3A3FC72127A4F4287BD72AC19C207A293B1DABC`.
+- Variantă portabilă: `Orizont-RSS-1.6.9.3-win-x64.zip` — 91.212.810 bytes; SHA-256 `EDD65B76E44BD6C46FB7C3F46E7BD65837D7C3E4B113D19C1FF5AF677D51249A`.
+- Arhivă sursă: `Orizont-RSS-1.6.9.3-source.zip` — 14.753.039 bytes; SHA-256 `A2E99D5AC453194B3263AEFF29B3C101D0C324B8BC5DB85D10852E310F99EB8A`.
 - Cele trei fișiere `.sha256` sunt atașate alături de pachete.
 
 Pachetele includ .NET și Windows Desktop 8.0.31; nu cer instalarea separată a .NET Desktop Runtime. WebReader folosește Microsoft Edge WebView2 Runtime. Hash-urile locale au fost comparate cu digesturile afișate de GitHub.
