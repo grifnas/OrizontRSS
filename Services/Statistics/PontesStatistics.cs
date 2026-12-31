@@ -69,10 +69,15 @@ internal static class PontesStatistics
                 }
                 else
                 {
+                    var eventId = Guid.NewGuid().ToString("D");
+#if DEBUG
+                    // Doar în compilarea de dezvoltare: ce eveniment s-a produs și unde se trimite (adresa de test).
+                    CititorRSS.Jaws.Services.RuntimeLog.Write($"Pontes (test): {name}, {eventId}.");
+#endif
                     state.Queue.Add(new QueuedEvent
                     {
                         Action = name,
-                        EventId = Guid.NewGuid().ToString("D"),
+                        EventId = eventId,
                         Once = once,
                         CreatedUtc = DateTime.UtcNow
                     });

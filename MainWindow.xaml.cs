@@ -804,7 +804,11 @@ public partial class MainWindow : Window
         else if (mode == ArticleOpenModeIds.BrowserReader && !string.IsNullOrWhiteSpace(_article.Link))
             await OpenArticleInBrowserReadingModeAsync();
         else
+        {
+            // Deschidere standard: articolul apare în panoul de conținut după Enter sau meniul articolului.
+            PontesStatistics.Record(PontesAction.ArticleOpen);
             FocusReader();
+        }
     }
 
     private async void OpenArticleInBrowser_Click(object sender, RoutedEventArgs e)
