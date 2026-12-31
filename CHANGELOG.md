@@ -2,9 +2,9 @@
 
 Acest fișier descrie numai ultima versiune publicată și lucrările ulterioare încă nepublicate. Istoricul mai vechi poate fi recuperat din istoricul Git și din release-urile publice anterioare; nu este copiat în această pagină activă.
 
-## Versiunea publicată v1.6.9.3 — 30 decembrie 2026
+## Versiunea publicată v1.6.9.4 — 31 decembrie 2026
 
-Release-ul public v1.6.9.3 este disponibil pe [GitHub Releases](https://github.com/grifnas/OrizontRSS/releases/tag/v1.6.9.3). Notele complete sunt în [RELEASE-NOTES-1.6.9.3.md](RELEASE-NOTES-1.6.9.3.md).
+Release-ul public v1.6.9.4 este disponibil pe [GitHub Releases](https://github.com/grifnas/OrizontRSS/releases/tag/v1.6.9.4). Notele complete sunt în [RELEASE-NOTES-1.6.9.4.md](RELEASE-NOTES-1.6.9.4.md).
 
 - Mici îmbunătățiri și reparații.
 
