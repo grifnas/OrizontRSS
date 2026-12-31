@@ -637,7 +637,7 @@ public partial class MainWindow : Window
                 catch { text = null; }
             }
             text ??= await LoadReadableForArticleAsync(article, link);
-            if (text.Length < 150 && !RssReader.IsVideoPlatformUrl(link)) throw new InvalidOperationException(T("Pagina nu a oferit suficient text pentru modul de citire."));
+            if (text.Length < MinimumFullTextLength && !RssReader.IsVideoPlatformUrl(link)) throw new InvalidOperationException(T("Pagina nu a oferit suficient text pentru modul de citire."));
             if (!CanPresentArticleResult(article, request)) return;
             article.FullContent = text;
             await ArticleCommands.SaveAsync();

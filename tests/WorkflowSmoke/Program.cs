@@ -11,6 +11,7 @@ using CititorRSS.Jaws;
 using CititorRSS.Jaws.Localization;
 using CititorRSS.Jaws.Services;
 using CititorRSS.Jaws.Services.Content;
+using CititorRSS.Jaws.Services.Statistics;
 
 internal static class Program
 {
@@ -28,6 +29,7 @@ internal static class Program
             var task = RunAsync();
             synchronizationContext.PumpUntil(task, TimeSpan.FromSeconds(45));
             task.GetAwaiter().GetResult();
+            Check(!PontesStatistics.IsEnabled, "automated tests never record or send Pontes statistics");
             foreach (var failure in failures) Console.Error.WriteLine("FAIL: " + failure);
             Console.WriteLine($"WorkflowSmoke: {checks - failures.Count}/{checks} passed. Synthetic articles and callbacks only; no visible windows, profile access or network.");
             return failures.Count == 0 ? 0 : 1;

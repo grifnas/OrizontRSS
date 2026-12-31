@@ -32,22 +32,36 @@ internal static class PontesStatistics
     // Versiunea distribuită (Release) trimite evenimente reale.
 #if DEBUG
     private const string Endpoint = TestEndpoint;
+    // Coadă separată: evenimentele de test nu ajung niciodată la producție, iar cele reale nu se pierd la test.
+    private const string StateFileName = "pontes-statistics-test.json";
 #else
     private const string Endpoint = ProductionEndpoint;
+    private const string StateFileName = "pontes-statistics.json";
 #endif
 
     private const int MaxQueuedEvents = 500;
     private const int MaxAttempts = 3;
     private static readonly TimeSpan MaxEventAge = TimeSpan.FromDays(30);
+    private static readonly TimeSpan PauseAfterFailure = TimeSpan.FromMinutes(5);
     private static readonly HttpClient Client = new() { Timeout = TimeSpan.FromSeconds(8) };
     private static readonly SemaphoreSlim FlushGate = new(1, 1);
     private static readonly object StateLock = new();
     private static readonly string StatePath = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
         "CititorRSS-JAWS",
-        "pontes-statistics.json");
+        StateFileName);
 
     private static State? _state;
+    private static long _pausedUntilTick;
+
+    /// <summary>
+    /// Oprite implicit: testele automate folosesc aceleași ferestre, dar nu trec prin pornirea aplicației,
+    /// deci nu pot trimite evenimente și nu scriu în profilul utilizatorului.
+    /// </summary>
+    internal static bool IsEnabled { get; private set; }
+
+    /// <summary>Se apelează o singură dată, din pornirea reală a aplicației.</summary>
+    internal static void Enable() => IsEnabled = true;
 
     /// <summary>Înregistrează o acțiune și pornește trimiterea în fundal. Nu blochează și nu aruncă excepții.</summary>
     internal static void Record(PontesAction action) => Enqueue(action, once: false);
@@ -57,6 +71,7 @@ internal static class PontesStatistics
 
     private static void Enqueue(PontesAction action, bool once)
     {
+        if (!IsEnabled) return;
         try
         {
             var name = WireName(action);
@@ -102,46 +117,70 @@ internal static class PontesStatistics
         return response;
     }
 
-    /// <summary>Trimite evenimentele din coadă, în ordine. Oprește la prima eroare temporară și reia la următorul apel.</summary>
+    /// <summary>
+    /// Trimite evenimentele din coadă, în ordine. Rulează o singură trimitere odată. După o eroare temporară
+    /// face o pauză, apoi reia la următorul eveniment sau la următoarea pornire.
+    /// </summary>
     internal static async Task FlushAsync()
     {
+        if (!IsEnabled) return;
         try
         {
-            await FlushGate.WaitAsync().ConfigureAwait(false);
-            try
+            // Bucla preia și evenimentele adăugate chiar înainte de eliberarea trimiterii curente.
+            while (HasPendingEvents())
             {
-                while (true)
+                if (Environment.TickCount64 < Interlocked.Read(ref _pausedUntilTick)) return;
+                if (!FlushGate.Wait(0)) return;
+                try
                 {
-                    QueuedEvent? next;
-                    lock (StateLock)
+                    if (!await SendPendingAsync().ConfigureAwait(false))
                     {
-                        var state = GetState();
-                        var cutoff = DateTime.UtcNow - MaxEventAge;
-                        if (state.Queue.RemoveAll(item => item.CreatedUtc < cutoff) > 0) Save(state);
-                        next = state.Queue.Count > 0 ? state.Queue[0] : null;
-                    }
-                    if (next is null) return;
-
-                    var outcome = await SendWithRetriesAsync(next).ConfigureAwait(false);
-                    if (outcome == SendOutcome.Retry) return;
-
-                    lock (StateLock)
-                    {
-                        var state = GetState();
-                        state.Queue.RemoveAll(item => item.EventId == next.EventId);
-                        if (next.Once && !state.Completed.Contains(next.Action)) state.Completed.Add(next.Action);
-                        Save(state);
+                        Interlocked.Exchange(ref _pausedUntilTick, Environment.TickCount64 + (long)PauseAfterFailure.TotalMilliseconds);
+                        return;
                     }
                 }
-            }
-            finally
-            {
-                FlushGate.Release();
+                finally
+                {
+                    FlushGate.Release();
+                }
             }
         }
         catch
         {
             // Statisticile nu trebuie să afecteze aplicația.
+        }
+    }
+
+    private static bool HasPendingEvents()
+    {
+        lock (StateLock) return GetState().Queue.Count > 0;
+    }
+
+    /// <summary>Golește coada. Returnează false dacă serverul sau rețeaua nu răspunde și trimiterea trebuie amânată.</summary>
+    private static async Task<bool> SendPendingAsync()
+    {
+        while (true)
+        {
+            QueuedEvent? next;
+            lock (StateLock)
+            {
+                var state = GetState();
+                var cutoff = DateTime.UtcNow - MaxEventAge;
+                if (state.Queue.RemoveAll(item => item.CreatedUtc < cutoff) > 0) Save(state);
+                next = state.Queue.Count > 0 ? state.Queue[0] : null;
+            }
+            if (next is null) return true;
+
+            var outcome = await SendWithRetriesAsync(next).ConfigureAwait(false);
+            if (outcome == SendOutcome.Retry) return false;
+
+            lock (StateLock)
+            {
+                var state = GetState();
+                state.Queue.RemoveAll(item => item.EventId == next.EventId);
+                if (next.Once && !state.Completed.Contains(next.Action)) state.Completed.Add(next.Action);
+                Save(state);
+            }
         }
     }
 

@@ -48,6 +48,7 @@ public partial class App : Application
         UiCulture.Apply(FeedStore.LoadUiLanguageForStartup());
         ColorThemeManager.Apply(ColorThemeManager.Windows);
         base.OnStartup(e);
+        PontesStatistics.Enable();
         var window = new MainWindow();
         MainWindow = window;
         // Prima pornire se numără după încărcarea ferestrei principale, o singură dată pe profil.

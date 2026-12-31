@@ -45,11 +45,14 @@ public partial class MainWindow
         return Task.FromResult(string.IsNullOrWhiteSpace(description) ? note : note + "\n\n" + description);
     }
 
+    /// <summary>Sub această lungime, pagina nu a oferit un text integral, ci doar un fragment.</summary>
+    private const int MinimumFullTextLength = 150;
+
     /// <summary>Numără textul integral numai după ce a fost obținut din sursa articolului.</summary>
     private async Task<string> LoadFullTextAsync(string link)
     {
         var text = await ArticleCommands.LoadReadableAsync(link);
-        if (!string.IsNullOrWhiteSpace(text)) PontesStatistics.Record(PontesAction.FullText);
+        if (!string.IsNullOrWhiteSpace(text) && text.Length >= MinimumFullTextLength) PontesStatistics.Record(PontesAction.FullText);
         return text;
     }
 
